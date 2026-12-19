@@ -65,8 +65,7 @@ body {
 .topbar {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 65px;
+  margin-bottom: 55px;
 }
 
 .version {
@@ -97,7 +96,7 @@ body {
   color: #82e6a0;
 }
 
-.welcome p {
+.welcome p, .card p {
   color: #9da99e;
   line-height: 1.6;
 }
@@ -107,7 +106,7 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 15px;
   max-width: 850px;
-  margin: 40px auto;
+  margin: 35px auto;
 }
 
 .card {
@@ -116,12 +115,10 @@ body {
   border-radius: 13px;
   padding: 23px;
   cursor: pointer;
-  transition: 0.2s;
 }
 
 .card:hover {
   border-color: #82e6a0;
-  transform: translateY(-3px);
 }
 
 .card h3 {
@@ -129,17 +126,11 @@ body {
 }
 
 .card p {
-  color: #9da99e;
   font-size: 14px;
-  line-height: 1.5;
 }
 
 h2 {
   margin-bottom: 20px;
-}
-
-button, input, textarea {
-  font-family: inherit;
 }
 
 .action {
@@ -168,30 +159,32 @@ button, input, textarea {
 }
 
 textarea.field {
-  min-height: 220px;
+  min-height: 250px;
   resize: vertical;
   font-family: monospace;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .chatbox {
   max-width: 750px;
-  margin: 40px auto;
+  margin: 30px auto;
 }
 
 .messages {
   min-height: 300px;
+  max-height: 450px;
+  overflow-y: auto;
   padding: 20px;
   background: #171c18;
   border: 1px solid #303c31;
   border-radius: 12px;
   margin-bottom: 15px;
-  overflow-wrap: anywhere;
 }
 
 .message {
   margin-bottom: 15px;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .user-message {
@@ -210,6 +203,13 @@ textarea.field {
   white-space: pre-wrap;
   min-height: 60px;
   margin-top: 15px;
+  line-height: 1.6;
+}
+
+.status {
+  color: #9da99e;
+  margin: 12px 0;
+  font-size: 14px;
 }
 
 @media(max-width:650px) {
@@ -220,8 +220,6 @@ textarea.field {
   .sidebar {
     width: 100%;
     padding: 12px;
-    border-right: none;
-    border-bottom: 1px solid #29332a;
   }
 
   .logo {
@@ -260,72 +258,46 @@ textarea.field {
 
 <main class="main">
 
-  <div class="topbar">
-    <h3 id="pageTitle">Home</h3>
-    <span class="version">SNAIL AI 0.1</span>
+<div class="topbar">
+  <h3 id="pageTitle">Home</h3>
+  <span class="version">SNAIL AI 0.2</span>
+</div>
+
+<section class="page active" id="home">
+  <div class="welcome">
+    <h1>Welcome to <span class="green">Snail AI.</span></h1>
+    <p>Create your own artificial intelligence using Snail code.</p>
+    <br>
+    <button class="action" onclick="showPage('studio')">
+      Create an AI
+    </button>
   </div>
 
-  <section class="page active" id="home">
-    <div class="welcome">
-      <h1>Welcome to <span class="green">Snail AI.</span></h1>
-      <p>
-        Create your own artificial intelligence.
-        Build chatbots using Snail code.
-        Explore what's possible.
-      </p>
-      <br>
-      <button class="action" onclick="showPage('studio')">
-        Create an AI
-      </button>
+  <div class="cards">
+    <div class="card" onclick="showPage('chat')">
+      <h3>◉ Chat with AI</h3>
+      <p>Talk to your created chatbots.</p>
     </div>
 
-    <div class="cards">
-      <div class="card" onclick="showPage('chat')">
-        <h3>◉ Chat with AI</h3>
-        <p>Start a conversation with your AI.</p>
-      </div>
-
-      <div class="card" onclick="showPage('studio')">
-        <h3>⌘ AI Studio</h3>
-        <p>Program your own chatbot with Snail.</p>
-      </div>
-
-      <div class="card" onclick="showPage('explore')">
-        <h3>◎ Explore</h3>
-        <p>Discover the possibilities of AI.</p>
-      </div>
+    <div class="card" onclick="showPage('studio')">
+      <h3>⌘ AI Studio</h3>
+      <p>Program chatbots with Snail.</p>
     </div>
-  </section>
 
-  <section class="page" id="chat">
-    <div class="chatbox">
-      <h2>Chat with AI</h2>
-      <div class="messages" id="messages">
-        <div class="message ai-message">
-          Welcome! Your AI chat interface is ready.
-          Connect an AI model to enable real AI responses.
-        </div>
-      </div>
-
-      <input class="field" id="chatInput"
-        placeholder="Message your AI..."
-        onkeydown="if(event.key==='Enter')sendMessage()">
-
-      <button class="action" onclick="sendMessage()">
-        Send
-      </button>
+    <div class="card" onclick="showPage('explore')">
+      <h3>◎ Explore</h3>
+      <p>Discover chatbot ideas.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="page" id="studio">
-    <h2>AI Studio</h2>
-    <p>Write Snail code to create your own chatbot.</p>
+<section class="page" id="studio">
+  <h2>Snail AI Studio</h2>
+  <p>Write your chatbot's instructions in Snail.</p>
 
-    <label>Chatbot name</label>
-    <input class="field" id="botName" value="MyBot">
+  <label>Snail code</label>
 
-    <label>Snail code</label>
-    <textarea class="field" id="code">CREATE CHATBOT MyBot
+  <textarea class="field" id="code">CREATE CHATBOT HankAI
 
 SET PERSONALITY "Friendly and helpful"
 
@@ -333,45 +305,68 @@ SET MEMORY TRUE
 
 WHEN USER MESSAGES
 AI RESPOND
-
 END</textarea>
 
-    <button class="action" onclick="saveBot()">
-      Save Chatbot
-    </button>
+  <button class="action" onclick="runSnail()">
+    Run Snail
+  </button>
 
-    <div class="output" id="studioOutput">
-      Your chatbot will appear here.
-    </div>
-  </section>
+  <div class="status" id="studioStatus">Ready to run.</div>
 
-  <section class="page" id="myais">
-    <h2>My AIs</h2>
-    <p>Your created chatbots will appear here.</p>
-    <div class="cards" id="botList"></div>
-  </section>
+  <h3>Interpreter Output</h3>
+  <div class="output" id="studioOutput">
+    Your results will appear here.
+  </div>
+</section>
 
-  <section class="page" id="explore">
-    <h2>Explore</h2>
-    <p>Discover what you can build with Snail AI.</p>
+<section class="page" id="myais">
+  <h2>My AIs</h2>
+  <p>Your saved chatbots appear here.</p>
+  <div class="cards" id="botList"></div>
+</section>
 
-    <div class="cards">
-      <div class="card">
-        <h3>HistoryBot</h3>
-        <p>An AI concept for discussing history.</p>
-      </div>
+<section class="page" id="chat">
+  <div class="chatbox">
+    <h2>Chat with your AI</h2>
 
-      <div class="card">
-        <h3>GameMaster</h3>
-        <p>An AI concept for creating adventures.</p>
-      </div>
+    <label>Choose a chatbot</label>
+    <select class="field" id="chatBot" onchange="resetChat()">
+      <option value="">No chatbot selected</option>
+    </select>
 
-      <div class="card">
-        <h3>CodingHelper</h3>
-        <p>An AI concept for learning programming.</p>
+    <div class="messages" id="messages">
+      <div class="message ai-message">
+        Welcome! Select one of your chatbots to begin.
       </div>
     </div>
-  </section>
+
+    <input class="field" id="chatInput"
+      placeholder="Message your AI..."
+      onkeydown="if(event.key==='Enter')sendMessage()">
+
+    <button class="action" onclick="sendMessage()">Send</button>
+  </div>
+</section>
+
+<section class="page" id="explore">
+  <h2>Explore</h2>
+  <p>Ideas for chatbots you can build.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>HistoryBot</h3>
+      <p>A chatbot about history.</p>
+    </div>
+    <div class="card">
+      <h3>GameMaster</h3>
+      <p>A chatbot for creating adventures.</p>
+    </div>
+    <div class="card">
+      <h3>CodingHelper</h3>
+      <p>A chatbot for learning programming.</p>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -408,52 +403,189 @@ document.querySelectorAll(".nav-button").forEach(button => {
   });
 });
 
-function sendMessage() {
-  const input = document.getElementById("chatInput");
-  const messages = document.getElementById("messages");
-  const value = input.value.trim();
+// LOAD SAVED CHATBOTS
 
-  if (!value) return;
+function loadBots() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("snailBots") || "[]"
+    );
 
-  const user = document.createElement("div");
-  user.className = "message user-message";
-  user.textContent = "You: " + value;
-  messages.appendChild(user);
-
-  const response = document.createElement("div");
-  response.className = "message ai-message";
-  response.textContent =
-    "AI: This chat interface is ready! A real AI model still needs to be connected.";
-  messages.appendChild(response);
-
-  input.value = "";
-  messages.scrollTop = messages.scrollHeight;
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
 }
 
-let bots = [];
+let bots = loadBots();
+let selectedBot = null;
 
-function saveBot() {
-  const name = document.getElementById("botName").value.trim();
+// THE SNAIL INTERPRETER
+
+function runSnail() {
   const code = document.getElementById("code").value;
+  const lines = code.split("\n");
 
-  if (!name) {
-    document.getElementById("studioOutput").textContent =
-      "Please enter a chatbot name.";
-    return;
+  let bot = {
+    name: "",
+    personality: "",
+    memory: false,
+    responds: false
+  };
+
+  let created = false;
+  let insideMessages = false;
+
+  function error(message, line) {
+    throw new Error("Line " + line + ": " + message);
   }
 
-  const bot = { name, code };
-  bots.push(bot);
+  try {
+    for (let i = 0; i < lines.length; i++) {
+      const original = lines[i].trim();
+      const line = original;
 
-  document.getElementById("studioOutput").textContent =
-    name + " has been saved!";
+      if (line === "" || line.startsWith("#")) {
+        continue;
+      }
 
-  updateBots();
+      if (!created) {
+        const match = line.match(
+          /^CREATE CHATBOT ([A-Za-z_][A-Za-z0-9_]*)$/i
+        );
+
+        if (!match) {
+          error("Expected CREATE CHATBOT name.", i + 1);
+        }
+
+        bot.name = match[1];
+        created = true;
+        continue;
+      }
+
+      if (line.startsWith("SET PERSONALITY ")) {
+        if (bot.personality !== "") {
+          error("Personality was already set.", i + 1);
+        }
+
+        const match = line.match(
+          /^SET PERSONALITY "([^"]*)"$/i
+        );
+
+        if (!match) {
+          error('Personality must be inside quotation marks.', i + 1);
+        }
+
+        bot.personality = match[1];
+        continue;
+      }
+
+      if (/^SET MEMORY /i.test(line)) {
+        const match = line.match(/^SET MEMORY (TRUE|FALSE)$/i);
+
+        if (!match) {
+          error("Use SET MEMORY TRUE or SET MEMORY FALSE.", i + 1);
+        }
+
+        bot.memory = match[1].toUpperCase() === "TRUE";
+        continue;
+      }
+
+      if (/^WHEN USER MESSAGES$/i.test(line)) {
+        if (insideMessages) {
+          error("Message event is already open.", i + 1);
+        }
+
+        insideMessages = true;
+        continue;
+      }
+
+      if (/^AI RESPOND$/i.test(line)) {
+        if (!insideMessages) {
+          error("AI RESPOND must be inside WHEN USER MESSAGES.", i + 1);
+        }
+
+        if (bot.responds) {
+          error("AI RESPOND was already added.", i + 1);
+        }
+
+        bot.responds = true;
+        continue;
+      }
+
+      if (/^END$/i.test(line)) {
+        if (!insideMessages) {
+          error("Unexpected END.", i + 1);
+        }
+
+        insideMessages = false;
+        continue;
+      }
+
+      error("Unknown Snail command: " + line, i + 1);
+    }
+
+    if (!created) {
+      throw new Error("No chatbot was created.");
+    }
+
+    if (insideMessages) {
+      throw new Error("Missing END for WHEN USER MESSAGES.");
+    }
+
+    if (!bot.personality) {
+      throw new Error("Your chatbot needs a personality.");
+    }
+
+    if (!bot.responds) {
+      throw new Error("Your chatbot needs AI RESPOND.");
+    }
+
+    const existingIndex = bots.findIndex(
+      item => item.name.toLowerCase() === bot.name.toLowerCase()
+    );
+
+    if (existingIndex >= 0) {
+      bots[existingIndex] = bot;
+    } else {
+      bots.push(bot);
+    }
+
+    localStorage.setItem("snailBots", JSON.stringify(bots));
+
+    document.getElementById("studioStatus").textContent =
+      "Snail code executed successfully!";
+
+    document.getElementById("studioOutput").textContent =
+      "CHATBOT CREATED!\n\n" +
+      "Name: " + bot.name + "\n" +
+      "Personality: " + bot.personality + "\n" +
+      "Memory: " + (bot.memory ? "Enabled" : "Disabled") + "\n" +
+      "AI Respond: Enabled\n\n" +
+      "Your chatbot has been saved.";
+
+    updateBots();
+    updateChatOptions();
+
+  } catch (error) {
+    document.getElementById("studioStatus").textContent =
+      "Snail encountered an error.";
+
+    document.getElementById("studioOutput").textContent =
+      "ERROR:\n" + error.message;
+  }
 }
+
+// MY AI LIST
 
 function updateBots() {
   const list = document.getElementById("botList");
   list.replaceChildren();
+
+  if (bots.length === 0) {
+    list.textContent = "You haven't created any chatbots yet.";
+    return;
+  }
 
   bots.forEach(bot => {
     const card = document.createElement("div");
@@ -463,12 +595,97 @@ function updateBots() {
     heading.textContent = bot.name;
 
     const description = document.createElement("p");
-    description.textContent = "Created with Snail code.";
+    description.textContent =
+      "Personality: " + bot.personality;
 
     card.append(heading, description);
     list.appendChild(card);
   });
 }
+
+// CHATBOT SELECTION
+
+function updateChatOptions() {
+  const select = document.getElementById("chatBot");
+  const previous = select.value;
+
+  select.replaceChildren();
+
+  const empty = document.createElement("option");
+  empty.value = "";
+  empty.textContent = "Choose a chatbot";
+  select.appendChild(empty);
+
+  bots.forEach(bot => {
+    const option = document.createElement("option");
+    option.value = bot.name;
+    option.textContent = bot.name;
+    select.appendChild(option);
+  });
+
+  if (bots.some(bot => bot.name === previous)) {
+    select.value = previous;
+  }
+}
+
+function resetChat() {
+  selectedBot = bots.find(
+    bot => bot.name === document.getElementById("chatBot").value
+  ) || null;
+
+  const messages = document.getElementById("messages");
+  messages.replaceChildren();
+
+  const greeting = document.createElement("div");
+  greeting.className = "message ai-message";
+  greeting.textContent = selectedBot
+    ? selectedBot.name + " is selected! A real AI connection is still needed."
+    : "Select one of your chatbots to begin.";
+
+  messages.appendChild(greeting);
+}
+
+// CHAT INTERFACE
+
+function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const messages = document.getElementById("messages");
+  const value = input.value.trim();
+
+  if (!value) return;
+
+  if (!selectedBot) {
+    alert("Create or select a chatbot first!");
+    return;
+  }
+
+  addMessage("You: " + value, "user-message");
+
+  addMessage(
+    selectedBot.name +
+    ": Your message reached me! My real AI model hasn't been connected yet.",
+    "ai-message"
+  );
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function addMessage(text, className) {
+  const messages = document.getElementById("messages");
+  const message = document.createElement("div");
+
+  message.className = "message " + className;
+  message.textContent = text;
+
+  messages.appendChild(message);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+// STARTUP
+
+updateBots();
+updateChatOptions();
 </script>
 
 </body>
