@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snail AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #101310;
+  color: #f0f4ef;
+  font-family: Arial, sans-serif;
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 230px;
+  background: #171c18;
+  border-right: 1px solid #29332a;
+  padding: 25px 15px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #82e6a0;
+  margin-bottom: 40px;
+}
+
+.nav-button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: #aeb9af;
+  border: none;
+  padding: 13px;
+  text-align: left;
+  border-radius: 9px;
+  margin-bottom: 7px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.nav-button:hover,
+.nav-button.active {
+  background: #26382a;
+  color: #91efa9;
+}
+
+.main {
+  flex: 1;
+  padding: 35px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 65px;
+}
+
+.version {
+  color: #849286;
+  font-size: 13px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.welcome {
+  text-align: center;
+  margin: 65px auto 40px;
+  max-width: 650px;
+}
+
+.welcome h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.green {
+  color: #82e6a0;
+}
+
+.welcome p {
+  color: #9da99e;
+  line-height: 1.6;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
+  max-width: 850px;
+  margin: 40px auto;
+}
+
+.card {
+  background: #1a211b;
+  border: 1px solid #303c31;
+  border-radius: 13px;
+  padding: 23px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.card:hover {
+  border-color: #82e6a0;
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #9da99e;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+button, input, textarea {
+  font-family: inherit;
+}
+
+.action {
+  background: #82e6a0;
+  color: #102015;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.action:hover {
+  background: #a0f2b6;
+}
+
+.field {
+  width: 100%;
+  background: #1a211b;
+  border: 1px solid #354238;
+  color: white;
+  padding: 13px;
+  border-radius: 8px;
+  margin: 10px 0 20px;
+  font-size: 15px;
+}
+
+textarea.field {
+  min-height: 220px;
+  resize: vertical;
+  font-family: monospace;
+  line-height: 1.6;
+}
+
+.chatbox {
+  max-width: 750px;
+  margin: 40px auto;
+}
+
+.messages {
+  min-height: 300px;
+  padding: 20px;
+  background: #171c18;
+  border: 1px solid #303c31;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.user-message {
+  color: #82e6a0;
+}
+
+.ai-message {
+  color: #e0e8e0;
+}
+
+.output {
+  background: #090d0a;
+  color: #82e6a0;
+  padding: 15px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  min-height: 60px;
+  margin-top: 15px;
+}
+
+@media(max-width:650px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 12px;
+    border-right: none;
+    border-bottom: 1px solid #29332a;
+  }
+
+  .logo {
+    margin: 5px 0 12px;
+  }
+
+  .nav-button {
+    display: inline-block;
+    width: auto;
+    margin: 2px;
+    padding: 10px;
+  }
+
+  .main {
+    padding: 20px;
+  }
+
+  .welcome h1 {
+    font-size: 32px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo">🐌 Snail AI</div>
+
+  <button class="nav-button active" data-page="home">⌂ Home</button>
+  <button class="nav-button" data-page="chat">◉ Chat</button>
+  <button class="nav-button" data-page="studio">⌘ Studio</button>
+  <button class="nav-button" data-page="myais">▣ My AIs</button>
+  <button class="nav-button" data-page="explore">◎ Explore</button>
+</aside>
+
+<main class="main">
+
+  <div class="topbar">
+    <h3 id="pageTitle">Home</h3>
+    <span class="version">SNAIL AI 0.1</span>
+  </div>
+
+  <section class="page active" id="home">
+    <div class="welcome">
+      <h1>Welcome to <span class="green">Snail AI.</span></h1>
+      <p>
+        Create your own artificial intelligence.
+        Build chatbots using Snail code.
+        Explore what's possible.
+      </p>
+      <br>
+      <button class="action" onclick="showPage('studio')">
+        Create an AI
+      </button>
+    </div>
+
+    <div class="cards">
+      <div class="card" onclick="showPage('chat')">
+        <h3>◉ Chat with AI</h3>
+        <p>Start a conversation with your AI.</p>
+      </div>
+
+      <div class="card" onclick="showPage('studio')">
+        <h3>⌘ AI Studio</h3>
+        <p>Program your own chatbot with Snail.</p>
+      </div>
+
+      <div class="card" onclick="showPage('explore')">
+        <h3>◎ Explore</h3>
+        <p>Discover the possibilities of AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="chat">
+    <div class="chatbox">
+      <h2>Chat with AI</h2>
+      <div class="messages" id="messages">
+        <div class="message ai-message">
+          Welcome! Your AI chat interface is ready.
+          Connect an AI model to enable real AI responses.
+        </div>
+      </div>
+
+      <input class="field" id="chatInput"
+        placeholder="Message your AI..."
+        onkeydown="if(event.key==='Enter')sendMessage()">
+
+      <button class="action" onclick="sendMessage()">
+        Send
+      </button>
+    </div>
+  </section>
+
+  <section class="page" id="studio">
+    <h2>AI Studio</h2>
+    <p>Write Snail code to create your own chatbot.</p>
+
+    <label>Chatbot name</label>
+    <input class="field" id="botName" value="MyBot">
+
+    <label>Snail code</label>
+    <textarea class="field" id="code">CREATE CHATBOT MyBot
+
+SET PERSONALITY "Friendly and helpful"
+
+SET MEMORY TRUE
+
+WHEN USER MESSAGES
+AI RESPOND
+
+END</textarea>
+
+    <button class="action" onclick="saveBot()">
+      Save Chatbot
+    </button>
+
+    <div class="output" id="studioOutput">
+      Your chatbot will appear here.
+    </div>
+  </section>
+
+  <section class="page" id="myais">
+    <h2>My AIs</h2>
+    <p>Your created chatbots will appear here.</p>
+    <div class="cards" id="botList"></div>
+  </section>
+
+  <section class="page" id="explore">
+    <h2>Explore</h2>
+    <p>Discover what you can build with Snail AI.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>HistoryBot</h3>
+        <p>An AI concept for discussing history.</p>
+      </div>
+
+      <div class="card">
+        <h3>GameMaster</h3>
+        <p>An AI concept for creating adventures.</p>
+      </div>
+
+      <div class="card">
+        <h3>CodingHelper</h3>
+        <p>An AI concept for learning programming.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const titles = {
+  home: "Home",
+  chat: "Chat",
+  studio: "AI Studio",
+  myais: "My AIs",
+  explore: "Explore"
+};
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav-button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === page
+    );
+  });
+
+  document.getElementById("pageTitle").textContent =
+    titles[page];
+}
+
+document.querySelectorAll(".nav-button").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const messages = document.getElementById("messages");
+  const value = input.value.trim();
+
+  if (!value) return;
+
+  const user = document.createElement("div");
+  user.className = "message user-message";
+  user.textContent = "You: " + value;
+  messages.appendChild(user);
+
+  const response = document.createElement("div");
+  response.className = "message ai-message";
+  response.textContent =
+    "AI: This chat interface is ready! A real AI model still needs to be connected.";
+  messages.appendChild(response);
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+
+let bots = [];
+
+function saveBot() {
+  const name = document.getElementById("botName").value.trim();
+  const code = document.getElementById("code").value;
+
+  if (!name) {
+    document.getElementById("studioOutput").textContent =
+      "Please enter a chatbot name.";
+    return;
+  }
+
+  const bot = { name, code };
+  bots.push(bot);
+
+  document.getElementById("studioOutput").textContent =
+    name + " has been saved!";
+
+  updateBots();
+}
+
+function updateBots() {
+  const list = document.getElementById("botList");
+  list.replaceChildren();
+
+  bots.forEach(bot => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = bot.name;
+
+    const description = document.createElement("p");
+    description.textContent = "Created with Snail code.";
+
+    card.append(heading, description);
+    list.appendChild(card);
+  });
+}
+</script>
+
+</body>
+</html>
